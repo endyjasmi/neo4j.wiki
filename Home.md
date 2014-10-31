@@ -1,4 +1,3 @@
-#Neo4j for PHP
 1. [Introduction](#introduction)
 2. [Get started](#get-started)
 
