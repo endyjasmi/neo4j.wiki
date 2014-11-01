@@ -1,1 +1,1 @@
-Say hello to me, report any problem or ask me any question at [endyjasmi@gmail.com](mailto:endyjasmi@gmail.com)
+Found any typo, need any clarification, report any problem, ask me any question or you just want to say hello, you can email me at [endyjasmi@gmail.com](mailto:endyjasmi@gmail.com) or if you prefer [![Gitter chat](https://badges.gitter.im/endyjasmi/neo4j.png)](https://gitter.im/endyjasmi/neo4j)
