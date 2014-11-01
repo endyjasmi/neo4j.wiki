@@ -3,10 +3,10 @@ If any errors occur while executing statements, the server will rollback the tra
 If for example the server return the following error;
 ```php
 $errors = [
-	{
+	[
 	    "code" => "Neo.ClientError.Statement.InvalidSyntax",
 	    "message" => "Invalid input 'T': expected <init> (line 1, column 1)\n\"This is not a valid Cypher Statement.\"\n ^"
-	}
+	]
 ]
 ```
 
