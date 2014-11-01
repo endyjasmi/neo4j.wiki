@@ -1,4 +1,3 @@
-#Table of content
 1. [Introduction](https://github.com/endyjasmi/neo4j/wiki)
 2. [Installation](https://github.com/endyjasmi/neo4j/wiki/Installation)
 3. [Configuration](https://github.com/endyjasmi/neo4j/wiki/Configuration)
