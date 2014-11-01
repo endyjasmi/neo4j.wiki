@@ -1,3 +1,6 @@
+1. [Directory structure](#directory-structure)
+2. [Configuration file content](#configuration-file-content)
+
 ##Directory structure
 The library load configuration from a file called `database.php`. In order to use custom setting, it is best to create a folder called `config` at the project root. In that directory, create a file called `database.php`. All the custom setting will go in here.
 
