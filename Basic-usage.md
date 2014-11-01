@@ -3,6 +3,7 @@
 3. [Sending multiple query with single request](#sending-multiple-query-with-signle-request)
 4. [Other connection profile](#other-connection-profile)
 5. [Query events](#query-events)
+6. [Interrelated](#interrelated)
 
 ##Using the configuration
 For the rest of the documentation, I'll assume that the project run from the `index.php` in the project root. Again, I'll omit the `<?php` tag for each code example.
@@ -104,3 +105,53 @@ $result = $neo4j->statement($assumeValidQuery, $assumeValidParameter);
 After every query is fullfilled successfully, the callback will be executed.
 
 That's all for now, [proceed to the next section](https://github.com/endyjasmi/neo4j/wiki/Response-and-result) where I'll tell you how to use the response and result instance.
+
+##Interrelated
+This library is designed to be intuitive. The basic relationship is like so;
+
+There are basically four component;
+* request
+* statement
+* response
+* result
+
+Their relationship are;
+* request has many statement
+* request has one response
+* request wont have any response if not sent
+* statement has one result
+* statement wont have any result if not sent
+* response has many result
+* response will always have one request
+* result will always have one statement
+
+With this in mind, we can do this;
+```php
+$neo4j = new EndyJasmi\Neo4j;
+
+// Create a statement
+$statement = $neo4j->createStatement($assumeValidQuery, $assumeValidParametersOrNull);
+
+// Create a request
+$request = $neo4j->createRequest();
+
+// A request can push multiple statement into it self
+$request->pushStatement($statement)
+	->pushStatement($statement);
+
+// Before request commit or beginTransaction
+// the request is not sent
+$null = $request->getResponse();
+$null = $statement->getResult();
+
+// Okay, send the request and get the response
+$response = $request->commit();
+
+// Now you'll get something
+$response = $request->getResponse();
+$result = $request->getResult();
+
+// It can be inversed
+$request = $response->getRequest();
+$statement = $result->getStatement();
+```
