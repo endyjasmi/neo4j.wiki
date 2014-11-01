@@ -75,7 +75,7 @@ Again, status is an object instance where you can convert it to array or json wi
 ##Response
 Response is an instance which is returned when you send multiple query over a single request. It is safe to assume the data structure for response instance are that of an array of result following the sequence of query. For example;
 ```php
-$neo4j = new Neo4j;
+$neo4j = new EndyJasmi\Neo4j;
 
 $response = $neo4j->createRequest()
 	->statement($queryOne)

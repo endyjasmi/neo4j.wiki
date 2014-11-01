@@ -11,21 +11,21 @@ I'm a strong advocate of learning by example so let's start with example code an
 
 To use the library with default configuration:
 ```php
-$neo4j = new Neo4j;
+$neo4j = new EndyJasmi\Neo4j;
 ```
 
 To use the library with your custom configuration:
 ```php
 $configPath = __DIR__ . DIRECTORY_SEPARATOR . 'config';
 
-$neo4j = new Neo4j($configPath);
+$neo4j = new EndyJasmi\Neo4j($configPath);
 ```
 `$configPath` is the path to the configuration folder.
 
 ##Sending query
 To send a single query to the server:
 ```php
-$neo4j = new Neo4j;
+$neo4j = new EndyJasmi\Neo4j;
 
 $result = $neo4j->statement('match (n) return n');
 ```
@@ -33,7 +33,7 @@ You can just send the query with `statement` method and it will return a result 
 
 To send a query with parameters:
 ```php
-$neo4j = new Neo4j;
+$neo4j = new EndyJasmi\Neo4j;
 
 $query = 'create (n:Person {person}) return n';
 $parameters = [
@@ -48,7 +48,7 @@ $result = $neo4j->statement($query, $parameters);
 ##Sending multiple query with single request
 For the last example, each time you execute `statement` method, the application will execute a http request. In cases where you wish to send multiple query to the server with a single http request to save the extra http request overhead, you can do the following.
 ```php
-$neo4j = new Neo4j;
+$neo4j = new EndyJasmi\Neo4j;
 
 $queryOne = '...'; // Assume that this
 $queryTwo = '...'; // is a valid cypher query
@@ -65,7 +65,7 @@ One more thing, you can also embed extra parameter to each `statement` method ju
 ##Other connection profile
 Remember that from the configuration file, the libary support multiple profile, you can create connection for each profile like so:
 ```php
-$neo4j = new Neo4j;
+$neo4j = new EndyJasmi\Neo4j;
 
 $queryOne = '...'; // Assume that this
 $queryTwo = '...'; // is a valid cypher query
@@ -91,7 +91,7 @@ where the `development` profile is the default profile define in the `database.p
 ##Query events
 For reason like logging the query sent to the server, you can bind a `callable` to the `listen` method in the connection like so;
 ```php
-$neo4j = new Neo4j;
+$neo4j = new EndyJasmi\Neo4j;
 
 $neo4j->listen(
 	function ($query, $parameters, $time) {
