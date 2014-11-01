@@ -23,4 +23,4 @@ $neo4j = new Neo4j;
 
 $result = $neo4j->statement('match (n) return n');
 ```
-You can just send the query with `statement` method and it will return a result instance. For more information on the result do refer to the next section.
+You can just send the query with `statement` method and it will return a result instance. For more information on the result do [refer to the next section](https://github.com/endyjasmi/neo4j/wiki/Response-and-result).
