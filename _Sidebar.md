@@ -5,5 +5,6 @@
 5. [Response and result](https://github.com/endyjasmi/neo4j/wiki/Response-and-result)
 6. [Error handling](https://github.com/endyjasmi/neo4j/wiki/Error-handling)
 7. [Transaction](https://github.com/endyjasmi/neo4j/wiki/Transaction)
-8. [Laravel 5](https://github.com/endyjasmi/neo4j/wiki/Laravel-5)
-9. [Contribution guide](https://github.com/endyjasmi/neo4j/wiki/Contribution-guide)
+8. [Query builder](https://github.com/endyjasmi/neo4j/wiki/Query-builder)
+9. [Laravel 5](https://github.com/endyjasmi/neo4j/wiki/Laravel-5)
+10. [Contribution guide](https://github.com/endyjasmi/neo4j/wiki/Contribution-guide)
