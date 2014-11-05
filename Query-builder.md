@@ -5,7 +5,6 @@ Do note that the method follows cypher clauses closely. This means that `MATCH` 
 Example shown belows includes every builder method available to the library.
 
 ##Example 1
-PHP:
 ```php
 $result = $neo4j->with('[1, 1, 2, 2]', 'array')
 	->output('array', n)
@@ -18,7 +17,6 @@ RETURN array AS n
 ```
 
 ##Example 2
-PHP:
 ```php
 $result = $neo4j->match('n')
 	->optionalMatch('(n)-[r]->()')
@@ -34,7 +32,6 @@ DELETE n, r
 ```
 
 ##Example 3
-PHP:
 ```php
 $result = $neo4j->match('(n:Malaysian)')
 	->usingIndex('n:Malaysian(name)')
@@ -51,7 +48,6 @@ RETURN n AS person
 ```
 
 ##Example 4
-PHP:
 ```php
 $result = $neo4j->match('(n:Malaysian)')
 	->usingScan('n:Malaysian')
@@ -68,7 +64,6 @@ RETURN n AS person
 ```
 
 ##Example 5
-PHP:
 ```php
 $result = $neo4j->match('(n:Person:Malaysian {name: {name}})', ['name' => 'Endy Jasmi'])
 	->usingIndex('n:Person(name)')
