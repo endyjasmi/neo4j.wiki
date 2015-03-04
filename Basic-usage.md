@@ -1,14 +1,14 @@
 1. [Using the configuration](#using-the-configuration)
-2. [Sending query](#sending-query)
-3. [Sending multiple query with single request](#sending-multiple-query-with-signle-request)
-4. [Other connection profile](#other-connection-profile)
+2. [Sending a query](#sending-a-query)
+3. [Sending multiple queries with a single request](#sending-multiple-queries-with-a-single-request)
+4. [Other connection profiles](#other-connection-profiles)
 5. [Query events](#query-events)
 6. [Interrelated](#interrelated)
 
 ##Using the configuration
 For the rest of the documentation, I'll assume that the project run from the `index.php` in the project root. Again, I'll omit the `<?php` tag for each code example.
 
-I'm a strong advocate of learning by example so let's start with example code and I'll explain it below.
+I'm a strong advocate of learning by example so let's start with some example code and I'll explain it below.
 
 To use the library with default configuration:
 ```php
@@ -23,14 +23,14 @@ $neo4j = new EndyJasmi\Neo4j($configPath);
 ```
 `$configPath` is the path to the configuration folder.
 
-##Sending query
+##Sending a query
 To send a single query to the server:
 ```php
 $neo4j = new EndyJasmi\Neo4j;
 
 $result = $neo4j->statement('match (n) return n');
 ```
-You can just send the query with `statement` method and it will return a result instance. For more information on the result instance, do [refer to the next section](https://github.com/endyjasmi/neo4j/wiki/Response-and-result).
+You can just send the query with `statement` method and it will return a result instance. For more information on the result instance, [refer to the next section](https://github.com/endyjasmi/neo4j/wiki/Response-and-result).
 
 To send a query with parameters:
 ```php
@@ -46,8 +46,8 @@ $parameters = [
 
 $result = $neo4j->statement($query, $parameters);
 ```
-##Sending multiple query with single request
-For the last example, each time you execute `statement` method, the application will execute a http request. In cases where you wish to send multiple query to the server with a single http request to save the extra http request overhead, you can do the following.
+##Sending multiple queries with a single request
+For the previous example, each time you execute the `statement` method, the application will execute an http request. In cases where you wish to send multiple queries to the server with a single http request to save the extra http request overhead, you can do the following.
 ```php
 $neo4j = new EndyJasmi\Neo4j;
 
@@ -59,12 +59,12 @@ $response = $neo4j->createRequest()
 	->statement($queryTwo)
 	->commit()
 ```
-Notice the returned object for this is response rather then result. For more information on the response instance, do [refer to the next section](https://github.com/endyjasmi/neo4j/wiki/Response-and-result).
+Note that the returned object for this is a response rather than a result. For more information on the response instance, [refer to the next section](https://github.com/endyjasmi/neo4j/wiki/Response-and-result).
 
-One more thing, you can also embed extra parameter to each `statement` method just like previous example.
+You can also embed an extra parameter to each `statement` method- just like in the previous example.
 
-##Other connection profile
-Remember that from the configuration file, the libary support multiple profile, you can create connection for each profile like so:
+##Other connection profiles
+Remember that from the configuration file, the libary support multiple profiles, you can create connection for each profile like so:
 ```php
 $neo4j = new EndyJasmi\Neo4j;
 
@@ -87,10 +87,10 @@ It really is the same as this;
 $result = $neo4j->connection('development')
 	->statement($assumeValidQuery);
 ```
-where the `development` profile is the default profile define in the `database.php` file. That's the magic I'm talking about in the last section.
+where the `development` profile is the default profile defined in the `database.php` file. That's the magic I'm talking about in the last section.
 
 ##Query events
-For reason like logging the query sent to the server, you can bind a `callable` to the `listen` method in the connection like so;
+For reasons like logging the query sent to the server, you can bind a `callable` to the `listen` method in the connection like so;
 ```php
 $neo4j = new EndyJasmi\Neo4j;
 
@@ -115,7 +115,7 @@ There are basically four component;
 * response
 * result
 
-Their relationship are;
+Their relationships are;
 * request has many statement
 * request has one response
 * request wont have any response if not sent
@@ -135,7 +135,7 @@ $statement = $neo4j->createStatement($assumeValidQuery, $assumeValidParametersOr
 // Create a request
 $request = $neo4j->createRequest();
 
-// A request can push multiple statement into it self
+// A request can push multiple statements into itself
 $request->pushStatement($statement)
 	->pushStatement($statement);
 
